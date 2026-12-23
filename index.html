@@ -84,6 +84,23 @@
         <p>I deployed a bird detector on a Jetson AGX Orin to pick out distant birds in live video.</p>
       </article>
     </div>
+    <div class="grid studies" id="research-projects">
+      <article>
+        <div class="frame"><img loading="lazy" src="assets/diffneuron.webp" alt="Aerial view of houses outlined in blue beside the DiffNeuron heatmap for the same site."></div>
+        <h3><button type="button" data-open="vision">DiffNeuron<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>I used a pretrained vision model to spot new buildings in aerial photos and surface defects in inspection images.</p>
+      </article>
+      <article>
+        <div class="frame"><img loading="lazy" src="assets/pressure-wing.webp" alt="Pressure distribution on a transonic wing with profiles at seven positions along the span."></div>
+        <h3><button type="button" data-open="pressure">Wing pressure validation<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>I compared pressure predictions against CFD simulations at three points along the wing, from root to tip.</p>
+      </article>
+      <article>
+        <div class="frame"><img loading="lazy" src="assets/protein-thumb.webp" alt="Measured and predicted sensitivity maps from the protein study, with sensitive regions in red."></div>
+        <h3><button type="button" data-open="variants">Protein variant effects<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>I compared predictions with lab measurements to see where a change in a protein has the greatest effect.</p>
+      </article>
+    </div>
     <details class="more">
       <summary><span>More projects</span><span>Fewer projects</span><svg class="icon"><use href="#i-plus"/></svg></summary>
       <div class="grid">
@@ -122,17 +139,17 @@
     <div class="paper">
       <div>Structural and Multidisciplinary Optimization<small>First-author manuscript</small></div>
       <h3>Large-Scale Gradient-Based Aerostructural Optimization Using Pretrained Aerodynamic Foundation Models</h3>
-      <div class="resources"><button type="button" data-open="wing">Study details</button></div>
+      <div class="resources"><button type="button" data-open="wing">Design</button><button type="button" data-open="pressure">Validation</button></div>
     </div>
     <div class="paper">
       <div>IEEE TPAMI<small>First author · Under review</small></div>
       <h3>DiffNeuron: Decoding Latent Differential Knowledge in Vision Foundation Models</h3>
-      <div class="resources"><button type="button" data-open="vision">Figure</button><a href="https://arxiv.org/abs/2612.14741" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/hongyi-lab/DiffNeuron" target="_blank" rel="noopener">Code</a></div>
+      <div class="resources"><button type="button" data-open="vision">Figures</button><a href="https://arxiv.org/abs/2612.14741" target="_blank" rel="noopener">Preprint</a><a href="https://github.com/hongyi-lab/DiffNeuron" target="_blank" rel="noopener">Code</a></div>
     </div>
     <div class="paper">
       <div>Briefings in Bioinformatics<small>First author · Submitted</small></div>
       <h3>Recovering Variant-Effect Signals Beyond Protein Language Model Likelihood</h3>
-      <div class="resources"><a href="https://github.com/hongyi-lab/SeqNeuronVEP" target="_blank" rel="noopener">Code</a></div>
+      <div class="resources"><button type="button" data-open="variants">Figure</button><a href="https://github.com/hongyi-lab/SeqNeuronVEP" target="_blank" rel="noopener">Code</a></div>
     </div>
   </section>
   <section id="cv" class="block">
@@ -207,15 +224,55 @@
   <p>Our group measured surface pressure as we increased the angle of attack. The pressure distribution changed sharply between 16° and 18°, indicating the onset of stall.</p>
   <p>In a separate cylinder test, I corrected the mapping between pressure taps and tubes, then compared the drag calculated from the pressures with the force balance reading.</p>
 </dialog>
-<dialog id="vision" aria-labelledby="v-title">
-  <div class="dialog-head"><h2 id="v-title">Detecting changes from above</h2><button data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
-  <figure>
-    <a href="assets/comparisons.webp" target="_blank" rel="noopener"><img loading="lazy" src="assets/comparisons.webp" alt="Six image pairs with labelled and predicted change maps, including the WHU-CD example on the homepage."></a>
-    <figcaption>DiffNeuron, Figure 4 · Change detection across six datasets</figcaption>
+<dialog id="vision" class="study" aria-labelledby="vision-title">
+  <div class="dialog-head"><h2 id="vision-title">DiffNeuron</h2><button data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="paper-info"><span>IEEE TPAMI · Under review</span>
+    <a class="line" href="https://arxiv.org/abs/2612.14741" target="_blank" rel="noopener">Preprint</a>
+    <a class="line" href="https://github.com/hongyi-lab/DiffNeuron" target="_blank" rel="noopener">Code</a>
+  </div>
+  <p>The same vision model can spot a new roof in an aerial survey and a flaw in a wooden panel. I selected the neurons that respond most strongly to each kind of change, without retraining the model.</p>
+  <div class="figure-options" role="group" aria-label="DiffNeuron results">
+    <button type="button" aria-controls="masks" aria-pressed="true">Detection masks</button>
+    <button type="button" aria-controls="heatmaps" aria-pressed="false">Heatmaps</button>
+  </div>
+  <figure id="masks">
+    <a class="full-figure" href="assets/dn-masks.webp" target="_blank" rel="noopener" title="Open full-size figure">
+      <span class="panel-left"><img loading="lazy" src="assets/dn-masks.webp" width="2377" height="1045" alt="Twelve examples of change and anomaly detection, with input pairs above the reference and predicted masks."></span><span class="panel-right" aria-hidden="true"><img loading="lazy" src="assets/dn-masks.webp" width="2377" height="1045" alt=""></span>
+    </a>
+    <figcaption>Figure 4 · A and B are the two input images. White areas mark the reference labels (GT) and the model’s predictions (Pred).</figcaption>
   </figure>
-  <p>Each image pair shows a scene at different times. White areas show where something changed. The left map shows the reference labels and the right shows our prediction.</p>
-  <p>I identified a small set of neurons in an existing vision model that respond to changes between images. We used them to locate changes without retraining the model.</p>
-  <a class="line" href="https://arxiv.org/abs/2612.14741" target="_blank" rel="noopener">Read the preprint</a>
+  <figure id="heatmaps" hidden>
+    <a class="full-figure" href="assets/dn-heatmaps.webp" target="_blank" rel="noopener" title="Open full-size figure">
+      <span class="panel-left"><img loading="lazy" src="assets/dn-heatmaps.webp" width="2068" height="1738" alt="Aerial and inspection examples with highlighted reference regions and spatial response maps for different neuron selections."></span><span class="panel-right" aria-hidden="true"><img loading="lazy" src="assets/dn-heatmaps.webp" width="2068" height="1738" alt=""></span>
+    </a>
+    <figcaption>Figure 5 · Brighter regions show a stronger response. Compare the selected neurons (Selected) with the entire layer (Full).</figcaption>
+  </figure>
+</dialog>
+<dialog id="pressure" class="study" aria-labelledby="pressure-title">
+  <div class="dialog-head"><h2 id="pressure-title">Wing pressure validation</h2><button data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="paper-info"><span>Structural and Multidisciplinary Optimization · Manuscript</span></div>
+  <p>A wing can produce the right total lift even if the pressure is wrong in one area. I checked the pressure along three sections of the wing at Mach 0.77, keeping the shape and angle of attack fixed.</p>
+  <figure>
+    <a class="full-figure" href="assets/pressure-comparison.webp" target="_blank" rel="noopener" title="Open full-size figure">
+      <img loading="lazy" src="assets/pressure-comparison.webp" width="2167" height="1114" alt="Predicted and CFD pressure fields on a wing above three plots comparing pressure from leading to trailing edge.">
+    </a>
+    <figcaption>Figure 4 · The upper panels compare the two pressure fields. The plots below show sections near the root, halfway along the wing and near the tip.</figcaption>
+  </figure>
+  <a class="line" href="https://github.com/hongyi-lab/MDO" target="_blank" rel="noopener">Early wing design tools on GitHub</a>
+</dialog>
+<dialog id="variants" class="study" aria-labelledby="variants-title">
+  <div class="dialog-head"><h2 id="variants-title">Protein variant effects</h2><button data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="paper-info"><span>Briefings in Bioinformatics · Submitted</span>
+    <a class="line" href="https://github.com/hongyi-lab/SeqNeuronVEP" target="_blank" rel="noopener">Code</a>
+  </div>
+  <p>I compared eight examples to see how closely a model’s predictions matched experimental measurements. Each column shows the same protein twice, with measured values above and predictions below.</p>
+  <figure>
+    <a class="full-figure" href="assets/variant-study.webp" target="_blank" rel="noopener" title="Open full-size figure">
+      <span class="panel-left"><img loading="lazy" src="assets/variant-study.webp" width="2276" height="942" alt="Eight proteins with measured and predicted sensitivity maps and charts showing how closely the rankings agree."></span><span class="panel-right" aria-hidden="true"><img loading="lazy" src="assets/variant-study.webp" width="2276" height="942" alt=""></span>
+      <span class="panel-key" aria-hidden="true"><img loading="lazy" src="assets/variant-study.webp" alt="" width="2276" height="942"></span>
+    </a>
+    <figcaption>Figure 4 · Red marks more sensitive sites and blue marks more tolerant ones.</figcaption>
+  </figure>
 </dialog>
 <dialog id="share" aria-labelledby="s-title">
   <div class="dialog-head"><h2 id="s-title">Share portfolio</h2><button data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>

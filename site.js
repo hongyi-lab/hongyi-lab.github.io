@@ -30,3 +30,15 @@ document.querySelector('#copy').addEventListener('click', async () => {
 document.querySelector('#share').addEventListener('close', () => {
   document.querySelector('.status').textContent = '';
 });
+
+
+const figureOptions = document.querySelectorAll('.figure-options button');
+for (const button of figureOptions) {
+  button.addEventListener('click', () => {
+    for (const option of figureOptions) {
+      const selected = button === option;
+      option.setAttribute('aria-pressed', String(selected));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
+}

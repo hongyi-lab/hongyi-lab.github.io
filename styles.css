@@ -153,8 +153,6 @@ body,.block,.document{border:0;margin:0;padding:0}
 .more[open] article .icon{transform:none}
 .more .grid{margin-top:22px;margin-bottom:0}
 #projects.block{padding-bottom:clamp(36px,4vw,66px)}
-#vision figure img{min-width:590px}
-#vision figure a{display:block;overflow-x:auto}
 #papers .resources{flex-wrap:wrap;justify-content:end;align-items:baseline;gap:6px 14px}
 @media(min-width:801px){.paper{grid-template-columns:22% 1fr 184px}}
 @media(max-width:800px){#papers .resources{justify-content:start}}
@@ -166,3 +164,43 @@ body,.block,.document{border:0;margin:0;padding:0}
 #bird figure img,#ring figure img,#defects figure img{filter:contrast(1.025)}
 #share .links{justify-content:center}
 #share #copy{margin:0}
+
+.studies{scroll-margin-top:12px}
+.studies .frame img{filter:none;object-fit:contain}
+.studies .frame img[src$="diffneuron.webp"]{object-fit:cover}
+.study{width:min(950px,94%)}
+.study .dialog-head{margin-bottom:12px}
+.paper-info,.figure-options{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.paper-info{font-size:15px}
+.paper-info span{color:var(--dim);margin-right:auto}
+.paper-info .line{margin:0}
+.study p{margin:19px 0 24px;line-height:1.55;text-wrap:pretty}
+.study a.full-figure{display:block;cursor:zoom-in}
+.study .full-figure img{width:100%;height:auto}
+.panel-left{display:block}
+.panel-right,.panel-key{display:none}
+.figure-options{border-bottom:1px solid var(--light);margin-bottom:18px;gap:20px}
+.figure-options button{font-size:15px;min-height:44px;border-bottom:2px solid transparent;color:var(--dim)}
+.figure-options [aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.study figcaption{max-width:48em;text-wrap:pretty}
+@media(max-width:680px){
+  .study{padding:20px}
+  .study p{font-size:15px;margin:15px 0}
+  .paper-info{font-size:14px}
+  .paper-info span{flex-basis:100%}
+  .study .panel-left,.study .panel-right{display:block;overflow:hidden}
+  .study .panel-right{margin-top:12px}
+  .study .full-figure span img{max-width:none;width:193%}
+  .study .full-figure .panel-right img{width:207%;margin-left:-107%}
+  #variants .panel-left{aspect-ratio:269/200}
+  #variants .panel-right{aspect-ratio:248/200}
+  #variants .panel-left img{width:192.2%}
+  #variants .panel-right img{width:208.5%;margin-left:-108.5%}
+  #variants .panel-key{display:block;position:relative;overflow:hidden;aspect-ratio:257/14;margin-top:8px}
+  #variants .panel-key img{position:absolute;bottom:0;left:-65%;width:201.2%;max-width:none}
+  .study .dialog-head{position:sticky;top:-20px;padding:14px 0 9px;background:#fff;margin-top:-14px;z-index:1}
+  .study .dialog-head h2{align-self:center}
+  .study .dialog-head button{margin:0 -8px 0 0}
+  .figure-options{gap:16px}
+  .figure-options button{font-size:14px}
+}
