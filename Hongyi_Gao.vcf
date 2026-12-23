@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Gao;Hongyi;;;
+FN:Hongyi Gao
+ORG:The University of Sydney
+TITLE:Aeronautical Engineering Student
+EMAIL;TYPE=INTERNET:hongyigao181@gmail.com
+TEL;TYPE=CELL:+61466169447
+URL:https://hongyi-lab.github.io/
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/hongyi-gao-426558320/
+X-SOCIALPROFILE;TYPE=github:https://github.com/hongyi-lab
+END:VCARD
