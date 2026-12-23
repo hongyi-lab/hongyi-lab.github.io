@@ -144,14 +144,6 @@ header,footer,.hero,#papers,#projects,.cv-head,dialog{display:none}
 body,.block,.document{border:0;margin:0;padding:0}
 }
 
-.more{margin:-10px 0 0}
-.more summary{display:inline-flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:42px;font-size:15px}
-.more summary::-webkit-details-marker{display:none}
-.more summary:hover span{text-decoration:underline;text-underline-offset:4px}
-.more:not([open]) summary span+span,.more[open] summary span:first-child{display:none}
-.more[open] .icon{transform:rotate(45deg)}
-.more[open] article .icon{transform:none}
-.more .grid{margin-top:22px;margin-bottom:0}
 #projects.block{padding-bottom:clamp(36px,4vw,66px)}
 #papers .resources{flex-wrap:wrap;justify-content:end;align-items:baseline;gap:6px 14px}
 @media(min-width:801px){.paper{grid-template-columns:22% 1fr 184px}}
@@ -165,7 +157,7 @@ body,.block,.document{border:0;margin:0;padding:0}
 #share .links{justify-content:center}
 #share #copy{margin:0}
 
-.studies{scroll-margin-top:12px}
+#research-projects{scroll-margin-top:12px;margin-bottom:0}
 .studies .frame img{filter:none;object-fit:contain}
 .studies .frame img[src$="diffneuron.webp"]{object-fit:cover}
 .study{width:min(950px,94%)}

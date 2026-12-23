@@ -84,30 +84,11 @@
         <p>I deployed a bird detector on a Jetson AGX Orin to pick out distant birds in live video.</p>
       </article>
     </div>
-    <div class="grid studies" id="research-projects">
-      <article>
-        <div class="frame"><img loading="lazy" src="assets/diffneuron.webp" alt="Aerial view of houses outlined in blue beside the DiffNeuron heatmap for the same site."></div>
-        <h3><button type="button" data-open="vision">DiffNeuron<svg class="icon"><use href="#i-plus"/></svg></button></h3>
-        <p>I used a pretrained vision model to spot new buildings in aerial photos and surface defects in inspection images.</p>
-      </article>
-      <article>
+    <div class="grid">
+      <article class="studies">
         <div class="frame"><img loading="lazy" src="assets/pressure-wing.webp" alt="Pressure distribution on a transonic wing with profiles at seven positions along the span."></div>
         <h3><button type="button" data-open="pressure">Wing pressure validation<svg class="icon"><use href="#i-plus"/></svg></button></h3>
         <p>I compared pressure predictions against CFD simulations at three points along the wing, from root to tip.</p>
-      </article>
-      <article>
-        <div class="frame"><img loading="lazy" src="assets/protein-thumb.webp" alt="Measured and predicted sensitivity maps from the protein study, with sensitive regions in red."></div>
-        <h3><button type="button" data-open="variants">Protein variant effects<svg class="icon"><use href="#i-plus"/></svg></button></h3>
-        <p>I compared predictions with lab measurements to see where a change in a protein has the greatest effect.</p>
-      </article>
-    </div>
-    <details class="more">
-      <summary><span>More projects</span><span>Fewer projects</span><svg class="icon"><use href="#i-plus"/></svg></summary>
-      <div class="grid">
-      <article>
-        <div class="frame"><img loading="lazy" src="assets/apron.webp" alt="Aircraft parked at an angle along a curved terminal building."></div>
-        <h3><button type="button" data-open="ring">Aerial object detection<svg class="icon"><use href="#i-plus"/></svg></button></h3>
-        <p>We rotated detection boxes to follow the orientation of each aircraft or vehicle in an overhead image.</p>
       </article>
       <article>
         <div class="frame"><img loading="lazy" src="assets/manometer.webp" alt="The scale on the inclined manometer used in the wind tunnel." width="652" height="554"></div>
@@ -119,8 +100,24 @@
         <h3><button type="button" data-open="defects">Aircraft inspection<svg class="icon"><use href="#i-plus"/></svg></button></h3>
         <p>We tested how well a vision model could distinguish cracks and dents from rivet lines and reflections.</p>
       </article>
-      </div>
-    </details>
+    </div>
+    <div class="grid" id="research-projects">
+      <article>
+        <div class="frame"><img loading="lazy" src="assets/apron.webp" alt="Aircraft parked at an angle along a curved terminal building."></div>
+        <h3><button type="button" data-open="ring">Aerial object detection<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>We rotated detection boxes to follow the orientation of each aircraft or vehicle in an overhead image.</p>
+      </article>
+      <article class="studies">
+        <div class="frame"><img loading="lazy" src="assets/diffneuron.webp" alt="Aerial view of houses outlined in blue beside the DiffNeuron heatmap for the same site."></div>
+        <h3><button type="button" data-open="vision">DiffNeuron<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>I used a pretrained vision model to spot new buildings in aerial photos and surface defects in inspection images.</p>
+      </article>
+      <article class="studies">
+        <div class="frame"><img loading="lazy" src="assets/protein-thumb.webp" alt="Measured and predicted sensitivity maps from the protein study, with sensitive regions in red."></div>
+        <h3><button type="button" data-open="variants">Protein variant effects<svg class="icon"><use href="#i-plus"/></svg></button></h3>
+        <p>I compared predictions with lab measurements to see where a change in a protein has the greatest effect.</p>
+      </article>
+    </div>
   </section>
   <section id="papers" class="block">
     <h2>Papers</h2>
